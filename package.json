@@ -1,0 +1,17 @@
+{
+  "name": "cp-tracker",
+  "version": "1.0.0",
+  "description": "A beginner-friendly Electron desktop app that tracks your Codeforces and LeetCode progress automatically.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^31.7.7"
+  },
+  "allowScripts": {
+    "electron@31.7.7": true
+  }
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; img-src 'self' data:;" />
+<title>CP Tracker</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ============================= SIDEBAR ============================= -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-glyph">λ</span>
+        <div>
+          <div class="brand-name">CP Tracker</div>
+          <div class="brand-tag">judge dashboard</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-section="accounts">
+          <span class="nav-index">01</span> Accounts
+        </button>
+        <button class="nav-btn" data-section="dashboard">
+          <span class="nav-index">02</span> Dashboard
+        </button>
+        <button class="nav-btn" data-section="guideline">
+          <span class="nav-index">03</span> CP Guideline
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="footer-line">Electron · Node.js · vanilla JS</div>
+        <div id="sync-indicator" class="sync-indicator">
+          <span class="sync-dot"></span> idle
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============================= CONTENT ============================= -->
+    <main class="content">
+
+      <!-- SECTION 1 — ACCOUNTS -->
+      <section id="accounts" class="panel active">
+        <header class="panel-head">
+          <span class="eyebrow">SETUP</span>
+          <h1>Register your handles</h1>
+          <p class="subtitle">Connect Codeforces and/or LeetCode. Everything below updates automatically once you save.</p>
+        </header>
+
+        <div class="card-row">
+          <div class="card account-card">
+            <div class="card-head">
+              <span class="dot cf-dot"></span>
+              <h3>Codeforces</h3>
+              <span class="platform-tag">official API</span>
+            </div>
+            <label class="field-label" for="cf-input">Handle</label>
+            <input id="cf-input" type="text" placeholder="e.g. tourist" autocomplete="off" />
+            <div id="cf-status" class="status-line"></div>
+          </div>
+
+          <div class="card account-card">
+            <div class="card-head">
+              <span class="dot lc-dot"></span>
+              <h3>LeetCode</h3>
+              <span class="platform-tag">best-effort API</span>
+            </div>
+            <label class="field-label" for="lc-input">Username</label>
+            <input id="lc-input" type="text" placeholder="e.g. neal_wu" autocomplete="off" />
+            <div id="lc-status" class="status-line"></div>
+          </div>
+        </div>
+
+        <button id="track-btn" class="primary-btn">Save &amp; start tracking →</button>
+        <div id="accounts-msg" class="msg"></div>
+      </section>
+
+      <!-- SECTION 2 — DASHBOARD -->
+      <section id="dashboard" class="panel">
+        <header class="panel-head">
+          <span class="eyebrow">LIVE</span>
+          <h1>Dashboard</h1>
+          <p class="subtitle">Pulled straight from Codeforces &amp; LeetCode — no manual logging.</p>
+        </header>
+
+        <div id="dashboard-empty" class="empty-state">
+          No accounts tracked yet. Head to <strong>Accounts</strong> and save a handle to populate this view.
+        </div>
+
+        <div id="dashboard-content" class="dashboard-content" style="display:none">
+          <div class="stat-row">
+            <div class="stat-card">
+              <span class="stat-label">Solved Today</span>
+              <span id="stat-today" class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Solved This Week</span>
+              <span id="stat-week" class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Total Solved</span>
+              <span id="stat-total" class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">CF Rating</span>
+              <span id="stat-rating" class="stat-value">—</span>
+            </div>
+          </div>
+
+          <div class="chart-grid">
+            <div class="card chart-card wide">
+              <h3>Progress · last 30 days</h3>
+              <canvas id="progress-chart" width="960" height="260"></canvas>
+            </div>
+
+            <div class="card chart-card wide">
+              <h3 id="rating-title">Rating-wise solve count</h3>
+              <canvas id="rating-bar" width="960" height="280"></canvas>
+            </div>
+
+            <div class="card chart-card">
+              <h3 id="pie-title">Topics solved</h3>
+              <canvas id="topic-pie" width="420" height="260"></canvas>
+              <div id="topic-legend" class="legend"></div>
+            </div>
+
+            <div id="platform-cards" class="platform-cards"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3 — CP GUIDELINE -->
+      <section id="guideline" class="panel">
+        <header class="panel-head">
+          <span class="eyebrow">REFERENCE</span>
+          <h1>The ultimate topic list</h1>
+          <p class="subtitle">Check off what you've mastered. Progress is saved automatically.</p>
+        </header>
+        <div id="guideline-progress" class="guideline-progress"></div>
+        <div id="topic-list" class="topic-list"></div>
+
+        <h2 class="section-subhead">Recommended resources</h2>
+        <p class="subtitle">Handbooks, code libraries, tutorials, and practice sheets to pair with the checklist above.</p>
+        <div id="resource-list" class="resource-groups"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
